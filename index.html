@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassRoom Online — Belajar Tanpa Batas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060915; --primary:#7c5cff; --primary2:#a855f7; --accent:#22d3ee;
+  --green:#34d399; --red:#fb7185; --text:#e9edf9; --muted:#8d96b5;
+  --stroke:rgba(255,255,255,.09); --glass:rgba(255,255,255,.045);
+  --radius:18px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- BACKGROUND ORBS ---------- */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);opacity:.45;pointer-events:none;z-index:0}
+.orb1{width:560px;height:560px;background:#5b2bd6;top:-200px;left:-140px;animation:fl1 18s ease-in-out infinite}
+.orb2{width:480px;height:480px;background:#0e7490;bottom:-180px;right:-140px;animation:fl2 22s ease-in-out infinite}
+.orb3{width:400px;height:400px;background:#a21caf;top:45%;left:60%;animation:fl1 28s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(70px,60px) scale(1.12)}}
+@keyframes fl2{50%{transform:translate(-80px,-50px) scale(1.16)}}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);
+}
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:14px 28px;backdrop-filter:blur(18px);
+  background:rgba(6,9,21,.72);border-bottom:1px solid var(--stroke);
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  box-shadow:0 10px 26px -10px rgba(124,92,255,.95);
+}
+.brand-txt strong{display:block;font-size:15.5px;letter-spacing:-.02em;line-height:1.1}
+.brand-txt span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:10px}
+.navlink{
+  background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;
+  padding:9px 14px;border-radius:11px;cursor:pointer;transition:.2s;
+}
+.navlink:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.navlink.active{color:var(--text);background:rgba(124,92,255,.16);box-shadow:inset 0 0 0 1px rgba(124,92,255,.35)}
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;
+  padding:12px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.22s;
+  color:#fff;text-decoration:none;white-space:nowrap;
+}
+.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 12px 26px -12px rgba(124,92,255,1)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(124,92,255,1)}
+.btn.accent{background:linear-gradient(135deg,#06b6d4,#22d3ee);color:#04222b;box-shadow:0 12px 26px -12px rgba(34,211,238,.9)}
+.btn.accent:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.11)}
+.btn.danger{background:rgba(251,113,133,.14);color:var(--red);border:1px solid rgba(251,113,133,.3)}
+.btn.danger:hover{background:rgba(251,113,133,.24)}
+.btn.block{width:100%}
+.btn.sm{padding:9px 13px;font-size:13px;border-radius:10px}
+/* ---------- LAYOUT ---------- */
+main{position:relative;z-index:1}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+/* ---------- HERO ---------- */
+.hero{text-align:center;padding:74px 24px 44px;max-width:900px;margin:0 auto}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  padding:8px 16px;border-radius:999px;color:#c9b6ff;
+  background:rgba(124,92,255,.13);border:1px solid rgba(124,92,255,.32);
+  animation:rise .7s ease both;
+}
+.hero h1{
+  font-size:clamp(32px,5.6vw,60px);line-height:1.07;letter-spacing:-.035em;font-weight:800;
+  margin:22px 0 18px;animation:rise .7s .08s ease both;
+}
+.grad{
+  background:linear-gradient(100deg,#a78bfa,#22d3ee 55%,#34d399);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{
+  color:var(--muted);font-size:clamp(14.5px,2vw,17px);line-height:1.65;max-width:620px;
+  margin:0 auto 30px;animation:rise .7s .16s ease both;
+}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:rise .7s .24s ease both}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;
+  animation:rise .7s .32s ease both;
+}
+.stat{
+  background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);
+  padding:18px 12px;backdrop-filter:blur(12px);transition:.25s;
+}
+.stat:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.4);background:rgba(124,92,255,.08)}
+.stat b{display:block;font-size:clamp(17px,2.6vw,25px);font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#fff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600;letter-spacing:.03em}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* ---------- SECTION ---------- */
+.section{padding:20px 0 80px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.03em;font-weight:800}
+.section-head p{color:var(--muted);font-size:14px;margin-top:6px}
+/* ---------- SCHEDULE CARDS ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid var(--stroke);border-radius:22px;overflow:hidden;
+  backdrop-filter:blur(14px);transition:.3s cubic-bezier(.2,.8,.3,1);
+  display:flex;flex-direction:column;animation:rise .5s ease both;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.45);box-shadow:0 26px 50px -26px rgba(124,92,255,.85)}
+.card.today{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 1px rgba(34,211,238,.25),0 0 46px -14px rgba(34,211,238,.6)}
+.card.past{opacity:.55;filter:saturate(.5)}
+.card.past:hover{transform:none;box-shadow:none;border-color:var(--stroke)}
+.poster{
+  position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;background:#0d1324;
+}
+.poster img{width:100%;height:100%;object-fit:cover;transition:.5s ease;display:block}
+.card:hover .poster img{transform:scale(1.06)}
+.poster .ph{
+  width:100%;height:100%;display:grid;place-items:center;position:relative;
+}
+.poster .ph span{
+  font-size:52px;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:-.04em;
+  text-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+.poster::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,9,21,.85),transparent 55%);
+  pointer-events:none;
+}
+.date-badge{
+  position:absolute;top:12px;left:12px;z-index:2;text-align:center;
+  background:rgba(6,9,21,.78);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:7px 12px;min-width:52px;
+}
+.date-badge b{display:block;font-size:19px;line-height:1;font-weight:800}
+.date-badge span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#c9b6ff;margin-top:3px;font-weight:700}
+.live-tag{
+  position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;
+  background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.5);color:#67e8f9;
+  font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:6px 11px;border-radius:999px;text-transform:uppercase;
+}
+.live-tag::before{
+  content:'';width:7px;height:7px;border-radius:50%;background:#22d3ee;
+  box-shadow:0 0 0 0 rgba(34,211,238,.8);animation:pulse 1.5s infinite;
+}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.poster-cta{
+  position:absolute;bottom:12px;left:12px;right:12px;z-index:2;
+  padding:9px;border-radius:11px;text-align:center;font-size:12.5px;font-weight:800;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);opacity:0;transform:translateY(8px);transition:.28s;
+}
+.card:hover .poster-cta{opacity:1;transform:none}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:11px;flex:1}
+.card-body h3{font-size:16.5px;line-height:1.35;letter-spacing:-.02em;font-weight:800}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.meta div{display:flex;align-items:center;gap:7px}
+.card-actions{display:flex;gap:9px;margin-top:auto;padding-top:6px}
+.card-actions .btn{flex:1}
+.reg-mark{font-size:11.5px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:5px}
+/* ---------- EMPTY ---------- */
+.empty{
+  text-align:center;padding:70px 20px;border:1px dashed var(--stroke);border-radius:22px;
+  background:var(--glass);grid-column:1/-1;
+}
+.empty .em{font-size:44px;margin-bottom:14px;display:block;opacity:.8}
+.empty h3{font-size:17px;margin-bottom:7px}
+.empty p{color:var(--muted);font-size:13.5px}
+/* ---------- ADMIN ---------- */
+.admin-grid{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--stroke);border-radius:22px;padding:24px;backdrop-filter:blur(14px);
+}
+.panel h2{font-size:17px;margin-bottom:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.09em;text-transform:uppercase}
+input,textarea{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:12px;
+  padding:12px 14px;color:var(--text);font:inherit;font-size:14px;outline:none;transition:.2s;
+}
+input::placeholder,textarea::placeholder{color:#5a6483}
+input:focus,textarea:focus{border-color:var(--primary);background:rgba(124,92,255,.09);box-shadow:0 0 0 3px rgba(124,92,255,.16)}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+input[type=date],input[type=time]{color-scheme:dark}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uploader{
+  border:1.5px dashed rgba(124,92,255,.4);border-radius:14px;padding:22px;text-align:center;
+  cursor:pointer;transition:.2s;background:rgba(124,92,255,.05);font-size:13px;color:var(--muted);font-weight:600;
+}
+.uploader:hover{background:rgba(124,92,255,.12);border-color:var(--primary)}
+.uploader img{max-width:100%;max-height:190px;border-radius:10px;display:block;margin:0 auto}
+.admin-list{display:flex;flex-direction:column;gap:11px;max-height:none}
+.admin-item{
+  display:flex;gap:13px;align-items:center;padding:12px;border-radius:15px;
+  background:rgba(255,255,255,.035);border:1px solid var(--stroke);transition:.2s;
+}
+.admin-item:hover{background:rgba(255,255,255,.07);border-color:rgba(124,92,255,.35)}
+.ai-thumb{
+  width:52px;height:52px;border-radius:12px;flex-shrink:0;overflow:hidden;display:grid;place-items:center;
+  font-size:19px;font-weight:800;color:#fff;
+}
+.ai-thumb img{width:100%;height:100%;object-fit:cover}
+.ai-info{flex:1;min-width:0}
+.ai-info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-info small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;font-weight:600}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+  background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3);
+  padding:3px 8px;border-radius:999px;margin-top:5px;
+}
+.ai-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);
+  color:var(--text);cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s;
+}
+.icon-btn:hover{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.5)}
+.icon-btn.del:hover{background:rgba(251,113,133,.2);border-color:rgba(251,113,133,.5)}
+/* ---------- MODAL ---------- */
+#modal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,6,16,.78);backdrop-filter:blur(10px);
+}
+#modal.open{display:flex}
+.modal-card{
+  width:min(480px,100%);max-height:86vh;overflow:auto;
+  background:linear-gradient(180deg,#151c33,#0c1222);border:1px solid rgba(255,255,255,.13);
+  border-radius:24px;padding:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+  animation:pop .34s cubic-bezier(.2,.9,.3,1.25);
+}
+@keyframes pop{from{opacity:0;transform:scale(.93) translateY(14px)}to{opacity:1;transform:none}}
+.modal-card h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.modal-card .muted{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:18px}
+.detail-poster{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;margin-bottom:16px;display:block}
+.detail-poster.ph{display:grid;place-items:center;font-size:44px}
+.detail-meta{font-size:13px;color:var(--muted);line-height:1.9;font-weight:600;margin-bottom:14px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:14px;text-align:center}
+.hint b{color:#a78bfa}
+.reg-row{
+  display:flex;justify-content:space-between;gap:10px;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;
+}
+.reg-row:last-child{border-bottom:none}
+.reg-row small{color:var(--muted);display:block;font-size:11.5px;margin-top:2px}
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);z-index:200;
+  background:linear-gradient(135deg,#1a2340,#121829);border:1px solid rgba(124,92,255,.5);
+  padding:14px 22px;border-radius:14px;font-size:13.5px;font-weight:700;
+  box-shadow:0 24px 50px -18px rgba(0,0,0,.9);transition:.42s cubic-bezier(.2,.9,.3,1.2);
+  max-width:90vw;text-align:center;
+}
+#toast.show{transform:translate(-50%,0)}
+#toast.err{border-color:rgba(251,113,133,.6);color:#fda4af}
+/* ---------- FOOTER ---------- */
+footer{
+  position:relative;z-index:1;border-top:1px solid var(--stroke);padding:28px 24px;
+  text-align:center;color:var(--muted);font-size:12.5px;
+}
+footer b{color:var(--text)}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav{padding:12px 16px}
+  .brand-txt span{display:none}
+  .hero{padding:52px 18px 30px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .stat{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+  .stat b{font-size:18px}
+  .stat span{margin-top:0}
+  .container{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .navlink{padding:8px 10px;font-size:12.5px}
+  .poster-cta{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="brand">
+    <div class="logo">◈</div>
+    <div class="brand-txt">
+      <strong>ClassRoom</strong>
+      <span>Online</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="navlink active" data-view="home">Beranda</button>
+    <button class="navlink" data-view="admin" id="navAdmin" hidden>Kelola Kelas</button>
+    <button class="btn ghost sm" id="roleBtn">🔐 Login Admin</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <div id="view-home">
+    <header class="hero">
+      <div class="badge">✨ Live Class via Zoom · Setiap Minggu</div>
+      <h1>Belajar Tanpa Batas,<br><span class="grad">Ruang Kelas</span> di Tanganmu</h1>
+      <p class="lead">Cek jadwal materi, daftar kelas favoritmu, dan langsung ikut training live via Zoom — semuanya dari satu halaman.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="scrollToJadwal()">📅 Lihat Jadwal Kelas</button>
+        <button class="btn ghost" id="heroAdminBtn">🔐 Masuk sebagai Admin</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statKelas">0</b><span>Total Kelas</span></div>
+        <div class="stat"><b id="statPeserta">0</b><span>Peserta Terdaftar</span></div>
+        <div class="stat"><b id="countdown">—</b><span>Kelas Berikutnya</span></div>
+      </div>
+    </header>
+
+    <section class="section" id="jadwal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>📅 Jadwal Kelas</h2>
+            <p>Klik poster untuk lihat detail & daftar kelas</p>
+          </div>
+        </div>
+        <div class="grid" id="scheduleGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= ADMIN ================= -->
+  <div id="view-admin" hidden>
+    <section class="section" style="padding-top:34px">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>⚙️ Panel Admin</h2>
+            <p>Tambah jadwal, upload poster, dan pantau peserta</p>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- FORM -->
+          <div class="panel">
+            <h2>➕ Tambah Jadwal Baru</h2>
+            <form id="scheduleForm">
+              <label class="field">
+                <span>Materi / Judul Kelas</span>
+                <input type="text" id="fTitle" placeholder="cth: Fundamental UI/UX Design" required>
+              </label>
+              <div class="row2">
+                <label class="field">
+                  <span>Tanggal</span>
+                  <input type="date" id="fDate" required>
+                </label>
+                <label class="field">
+                  <span>Pukul (WIB)</span>
+                  <input type="time" id="fTime" required>
+                </label>
+              </div>
+              <label class="field">
+                <span>Link Zoom</span>
+                <input type="url" id="fZoom" placeholder="https://zoom.us/j/123456789" required>
+              </label>
+              <label class="field">
+                <span>Deskripsi Singkat</span>
+                <textarea id="fDesc" placeholder="Apa yang akan dibahas di kelas ini?"></textarea>
+              </label>
+              <label class="field">
+                <span>Poster Kelas</span>
+                <div class="uploader" id="uploader">
+                  <input type="file" id="fPoster" accept="image/*" hidden>
+                  <div id="uploaderContent">📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small></div>
+                </div>
+              </label>
+              <button type="submit" class="btn primary block">💾 Simpan Jadwal</button>
+            </form>
+          </div>
+
+          <!-- LIST -->
+          <div class="panel">
+            <h2>📋 Daftar Jadwal & Peserta</h2>
+            <div class="admin-list" id="adminList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Dibuat dengan <b>♥</b> · ClassRoom Online — Sistem Kelas Online Sederhana
+</footer>
+
+<div id="modal"><div class="modal-card"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ===================== CONFIG ===================== */
+const LS_SCHED   = 'cr_schedules_v1';
+const LS_REGS    = 'cr_regs_v1';
+const LS_PROFILE = 'cr_profile_v1';
+const ADMIN_PASS = 'admin123';          // ← ganti sesuai selera
+
+/* ===================== SAFE STORAGE ===================== */
+/* localStorage bisa diblokir di iframe sandbox → fallback ke memori */
+const memStore = Object.create(null);
+const storage = {
+  get(key){
+    try { return localStorage.getItem(key); }
+    catch(e){ return key in memStore ? memStore[key] : null; }
+  },
+  set(key, val){
+    try { localStorage.setItem(key, val); }
+    catch(e){ memStore[key] = val; }
+  }
+};
+
+/* ===================== STATE ===================== */
+let isAdmin   = false;
+let schedules = [];
+let myRegs    = {};      // { classId: {name,email,phone} }
+let profile   = {};
+let pendingPoster = null;
+
+/* ===================== HELPERS ===================== */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+const GRADS = [
+  'linear-gradient(135deg,#7c5cff,#22d3ee)',
+  'linear-gradient(135deg,#f472b6,#8b5cf6)',
+  'linear-gradient(135deg,#34d399,#0ea5e9)',
+  'linear-gradient(135deg,#f59e0b,#ef4444)',
+  'linear-gradient(135deg,#06b6d4,#6366f1)'
+];
+function gradFor(id){
+  let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return GRADS[h % GRADS.length];
+}
+function fmtDate(d){
+  if (!d) return '-';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+}
+function fmtDateShort(d){
+  if (!d) return '-';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+}
+function todayStr(){
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+}
+function dtOf(s){ return new Date(s.date + 'T' + (s.time || '00:00')); }
+function isPast(s){ return dtOf(s) < new Date(); }
+function isToday(s){ return s.date === todayStr(); }
+
+function scrollToJadwal(){
+  document.getElementById('jadwal').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ===================== STORAGE ===================== */
+function saveSchedules(){ storage.set(LS_SCHED, JSON.stringify(schedules)); }
+function saveMyRegs(){ storage.set(LS_REGS, JSON.stringify(myRegs)); }
+function saveProfile(){ storage.set(LS_PROFILE, JSON.stringify(profile)); }
+
+/* ===================== DEMO DATA ===================== */
+function demoData(){
+  const base = new Date();
+  const add = n => { const d = new Date(base); d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  return [
+    { id:'demo1', title:'Fundamental UI/UX Design', desc:'Belajar dasar design thinking, wireframe, dan bikin prototype pertama kamu pakai Figma.',
+      date:add(1), time:'19:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() },
+    { id:'demo2', title:'Public Speaking for Beginner', desc:'Teknik mengatasi gugup, struktur presentasi yang menarik, dan cara mengatur intonasi suara.',
+      date:add(3), time:'16:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() },
+    { id:'demo3', title:'Digital Marketing 101', desc:'Strategi konten, copywriting, dan cara membangun audiens dari nol di media sosial.',
+      date:add(6), time:'20:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() }
+  ];
+}
+
+/* ===================== INIT ===================== */
+function init(){
+  try { schedules = JSON.parse(storage.get(LS_SCHED)) || demoData(); }
+  catch(e){ schedules = demoData(); }
+  if (!Array.isArray(schedules) || !schedules.length) schedules = demoData();
+  schedules.forEach(s => { if (!Array.isArray(s.regs)) s.regs = []; });
+
+  try { myRegs  = JSON.parse(storage.get(LS_REGS))    || {}; } catch(e){ myRegs = {}; }
+  try { profile = JSON.parse(storage.get(LS_PROFILE)) || {}; } catch(e){ profile = {}; }
+
+  saveSchedules();
+  bindEvents();
+  renderAll();
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+}
+
+/* ===================== EVENTS ===================== */
+function bindEvents(){
+  $$('.navlink').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+  $('#roleBtn').addEventListener('click', toggleAdmin);
+  $('#heroAdminBtn').addEventListener('click', toggleAdmin);
+  $('#scheduleForm').addEventListener('submit', onSubmitSchedule);
+  $('#uploader').addEventListener('click', () => $('#fPoster').click());
+  $('#fPoster').addEventListener('change', onPosterChange);
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+
+/* ===================== VIEW ===================== */
+function showView(v){
+  $('#view-home').hidden  = v !== 'home';
+  $('#view-admin').hidden = v !== 'admin';
+  $$('.navlink').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== ADMIN AUTH ===================== */
+function toggleAdmin(){
+  if (isAdmin){
+    isAdmin = false;
+    $('#navAdmin').hidden = true;
+    $('#roleBtn').textContent = '🔐 Login Admin';
+    showView('home');
+    renderAll();
+    toast('Mode admin dimatikan');
+    return;
+  }
+  openModal(`
+    <h3>🔐 Login Admin</h3>
+    <p class="muted">Masuk untuk mengelola jadwal kelas & melihat peserta.</p>
+    <form id="adminLoginForm">
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="adminPass" placeholder="Masukkan password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn primary block">Masuk</button>
+    </form>
+    <p class="hint">Password demo: <b>admin123</b></p>
+  `);
+  setTimeout(() => $('#adminPass')?.focus(), 120);
+
+  $('#adminLoginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('#adminPass').value === ADMIN_PASS){
+      isAdmin = true;
+      $('#navAdmin').hidden = false;
+      $('#roleBtn').textContent = '🚪 Keluar Admin';
+      closeModal();
+      showView('admin');
+      renderAll();
+      toast('Selamat datang, Admin! 👋');
+    } else {
+      toast('Password salah, coba lagi.', 'err');
+      $('#adminPass').value = '';
+      $('#adminPass').focus();
+    }
+  });
+}
+
+/* ===================== RENDER ===================== */
+function renderAll(){
+  renderSchedule();
+  renderAdminList();
+  updateStats();
+}
+
+function updateStats(){
+  $('#statKelas').textContent = schedules.length;
+  const total = schedules.reduce((a, s) => a + (s.regs?.length || 0), 0);
+  $('#statPeserta').textContent = total;
+}
+
+function sortedSchedules(){
+  return [...schedules].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+}
+
+function renderSchedule(){
+  const grid = $('#scheduleGrid');
+  const list = sortedSchedules();
+
+  if (!list.length){
+    grid.innerHTML = `
+      <div class="empty">
+        <span class="em">🗓️</span>
+        <h3>Belum ada jadwal kelas</h3>
+        <p>${isAdmin ? 'Tambahkan jadwal pertama kamu di panel admin.' : 'Jadwal kelas akan segera muncul di sini. Stay tuned!'}</p>
+      </div>`;
+    return;
+  }
+
+  const upcoming = list.filter(s => !isPast(s));
+  const past     = list.filter(s => isPast(s)).reverse();
+  const ordered  = [...upcoming, ...past];
+
+  grid.innerHTML = ordered.map((s, i) => {
+    const today  = isToday(s);
+    const pastCl = isPast(s) && !today;
+    const regged = !!myRegs[s.id];
+
+    const poster = s.poster
+      ? `<img src="${s.poster}" alt="${esc(s.title)}">`
+      : `<div class="ph" style="background:${gradFor(s.id)}"><span>${esc((s.title || 'K').trim().charAt(0).toUpperCase())}</span></div>`;
+
+    let actions = '';
+    if (isAdmin){
+      actions = `
+        <button class="btn primary sm" onclick="joinZoom('${s.id}')">🚀 Buka Zoom</button>
+        <button class="btn danger sm" style="flex:0 0 auto" onclick="deleteSchedule('${s.id}')">🗑️</button>`;
+    } else if (regged){
+      actions = `<button class="btn accent sm" onclick="joinClass('${s.id}')">🎥 Ikut Training</button>`;
+    } else if (pastCl){
+      actions = `<button class="btn ghost sm" disabled style="opacity:.6">Kelas Selesai</button>`;
+    } else {
+      actions = `<button class="btn primary sm" onclick="openRegModal('${s.id}')">✍️ Daftar Kelas</button>`;
+    }
+
+    return `
+      <article class="card ${today ? 'today' : ''} ${pastCl ? 'past' : ''}" style="animation-delay:${i * 55}ms">
+        <div class="poster" onclick="onPosterClick('${s.id}')">
+          ${poster}
+          <div class="date-badge"><b>${fmtDateShort(s.date).split(' ')[0]}</b><span>${fmtDateShort(s.date).split(' ')[1]}</span></div>
+          ${today ? '<div class="live-tag">Hari Ini</div>' : ''}
+          <div class="poster-cta">${isAdmin ? '🚀 Klik untuk buka Zoom' : '👁️ Lihat Detail Kelas'}</div>
+        </div>
+        <div class="card-body">
+          <h3>${esc(s.title)}</h3>
+          ${s.desc ? `<p class="card-desc">${esc(s.desc)}</p>` : ''}
+          <div class="meta">
+            <div>📅 ${fmtDate(s.date)}</div>
+            <div>⏰ ${esc(s.time)} WIB</div>
+          </div>
+          ${regged && !isAdmin ? '<div class="reg-mark">✓ Kamu sudah terdaftar</div>' : ''}
+          <div class="card-actions">${actions}</div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderAdminList(){
+  const box = $('#adminList');
+  if (!box) return;
+
+  const list = sortedSchedules();
+  if (!list.length){
+    box.innerHTML = `<p style="color:var(--muted);font-size:13.5px;text-align:center;padding:26px 0">Belum ada jadwal. Tambahkan lewat form di samping.</p>`;
+    return;
+  }
+
+  box.innerHTML = list.map(s => {
+    const thumb = s.poster
+      ? `<img src="${s.poster}" alt="">`
+      : `<span style="background:${gradFor(s.id)};width:100%;height:100%;display:grid;place-items:center">${esc((s.title||'K').charAt(0).toUpperCase())}</span>`;
+    return `
+      <div class="admin-item">
+        <div class="ai-thumb">${thumb}</div>
+        <div class="ai-info">
+          <b>${esc(s.title)}</b>
+          <small>${fmtDateShort(s.date)} · ${esc(s.time)} WIB</small>
+          <span class="pill">👥 ${s.regs.length} peserta</span>
+        </div>
+        <div class="ai-actions">
+          <button class="icon-btn" title="Lihat peserta" onclick="viewParticipants('${s.id}')">👥</button>
+          <button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>
+          <button class="icon-btn del" title="Hapus" onclick="deleteSchedule('${s.id}')">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ===================== COUNTDOWN ===================== */
+function tickCountdown(){
+  const el = $('#countdown');
+  if (!el) return;
+  const next = sortedSchedules().find(s => !isPast(s));
+  if (!next){ el.textContent = '—'; return; }
+
+  const diff = dtOf(next) - new Date();
+  if (diff <= 0){ el.textContent = 'LIVE 🔴'; return; }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  el.textContent = d > 0
+    ? `${d}h ${h}j`
+    : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+/* ===================== OPEN EXTERNAL (ZOOM) ===================== */
+/* Di iframe sandbox, window.open bisa diblokir → tampilkan modal salin link */
+function openExternal(url){
+  if (!url){ toast('Link belum tersedia.', 'err'); return false; }
+  let win = null;
+  try { win = window.open(url, '_blank', 'noopener'); } catch(e){ win = null; }
+  if (!win){
+    openModal(`
+      <h3>🔗 Link Kelas</h3>
+      <p class="muted">Browser memblokir jendela baru. Salin link di bawah lalu buka manual di tab baru:</p>
+      <input type="text" value="${esc(url)}" readonly onclick="this.select()" style="font-size:12.5px">
+      <button class="btn ghost block" style="margin-top:14px" onclick="closeModal()">Tutup</button>
+    `);
+    return false;
+  }
+  return true;
+}
+
+/* ===================== POSTER / ZOOM ===================== */
+function onPosterClick(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  if (isAdmin){
+    // 🔥 fitur utama: klik poster langsung launching zoom
+    joinZoom(id);
+  } else {
+    openDetail(id);
+  }
+}
+
+function joinZoom(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s){ return; }
+  if (openExternal(s.zoom)) toast('Membuka Zoom: ' + s.title + ' 🚀');
+}
+
+function joinClass(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  if (!myRegs[id]){ openRegModal(id); return; }
+  if (openExternal(s.zoom)) toast('Selamat belajar! 🎉');
+}
+
+/* ===================== DETAIL ===================== */
+function openDetail(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  const regged = !!myRegs[id];
+  const past = isPast(s);
+
+  const poster = s.poster
+    ? `<img class="detail-poster" src="${s.poster}" alt="">`
+    : `<div class="detail-poster ph" style="background:${gradFor(s.id)}">🎓</div>`;
+
+  let action = '';
+  if (regged){
+    action = `<button class="btn accent block" onclick="closeModal();joinClass('${s.id}')">🎥 Ikut Training Sekarang</button>`;
+  } else if (past){
+    action = `<button class="btn ghost block" disabled>Kelas sudah selesai</button>`;
+  } else {
+    action = `<button class="btn primary block" onclick="closeModal();openRegModal('${s.id}')">✍️ Daftar Kelas Ini</button>`;
+  }
+
+  openModal(`
+    ${poster}
+    <h3>${esc(s.title)}</h3>
+    <div class="detail-meta">
+      📅 ${fmtDate(s.date)}<br>
+      ⏰ ${esc(s.time)} WIB<br>
+      👥 ${s.regs.length} peserta terdaftar
+    </div>
+    ${s.desc ? `<p class="muted">${esc(s.desc)}</p>` : ''}
+    ${action}
+  `);
+}
+
+/* ===================== REGISTRATION ===================== */
+function openRegModal(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+
+  openModal(`
+    <h3>✍️ Daftar Kelas</h3>
+    <p class="muted"><b style="color:#e9edf9">${esc(s.title)}</b><br>${fmtDate(s.date)} · ${esc(s.time)} WIB</p>
+    <form id="regForm">
+      <label class="field">
+        <span>Nama Lengkap</span>
+        <input type="text" id="rName" value="${esc(profile.name || '')}" placeholder="Nama kamu" required>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="rEmail" value="${esc(profile.email || '')}" placeholder="email@contoh.com" required>
+      </label>
+      <label class="field">
+        <span>No. WhatsApp</span>
+        <input type="tel" id="rPhone" value="${esc(profile.phone || '')}" placeholder="08xxxxxxxxxx" required>
+      </label>
+      <button type="submit" class="btn primary block">Daftar Sekarang</button>
+    </form>
+  `);
+  setTimeout(() => $('#rName')?.focus(), 120);
+
+  $('#regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name  = $('#rName').value.trim();
+    const email = $('#rEmail').value.trim();
+    const phone = $('#rPhone').value.trim();
+    if (!name || !email || !phone){ toast('Lengkapi semua data dulu ya.', 'err'); return; }
+
+    s.regs = s.regs || [];
+    if (!s.regs.some(r => r.email.toLowerCase() === email.toLowerCase())){
+      s.regs.push({ name, email, phone, at: Date.now() });
+    }
+    myRegs[s.id] = { name, email, phone };
+    profile = { name, email, phone };
+
+    saveSchedules(); saveMyRegs(); saveProfile();
+    closeModal();
+    renderAll();
+    toast('Pendaftaran berhasil! Sampai jumpa di kelas 🎉');
+  });
+}
+
+/* ===================== ADMIN ACTIONS ===================== */
+function viewParticipants(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  const rows = s.regs.length
+    ? s.regs.map((r, i) => `
+        <div class="reg-row">
+          <div><b>${i + 1}. ${esc(r.name)}</b><small>${esc(r.email)} · ${esc(r.phone)}</small></div>
+        </div>`).join('')
+    : `<p style="color:var(--muted);font-size:13.5px;text-align:center;padding:22px 0">Belum ada peserta terdaftar.</p>`;
+
+  openModal(`
+    <h3>👥 Peserta Kelas</h3>
+    <p class="muted"><b style="color:#e9edf9">${esc(s.title)}</b><br>${fmtDate(s.date)} · ${esc(s.time)} WIB</p>
+    ${rows}
+    <button class="btn ghost block" style="margin-top:18px" onclick="closeModal()">Tutup</button>
+  `);
+}
+
+function deleteSchedule(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  openModal(`
+    <h3>🗑️ Hapus Jadwal?</h3>
+    <p class="muted">Jadwal <b style="color:#e9edf9">"${esc(s.title)}"</b> akan dihapus permanen beserta ${s.regs.length} data peserta.</p>
+    <div style="display:flex;gap:10px">
+      <button class="btn ghost block" onclick="closeModal()">Batal</button>
+      <button class="btn danger block" onclick="confirmDelete('${s.id}')">Ya, Hapus</button>
+    </div>
+  `);
+}
+function confirmDelete(id){
+  schedules = schedules.filter(x => x.id !== id);
+  saveSchedules();
+  closeModal();
+  renderAll();
+  toast('Jadwal berhasil dihapus.');
+}
+
+/* ===================== FORM SUBMIT ===================== */
+async function onPosterChange(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    pendingPoster = await compressImage(file, 900, 0.78);
+    $('#uploaderContent').innerHTML = `<img src="${pendingPoster}" alt="preview">`;
+  } catch (err){
+    toast('Gagal memproses gambar.', 'err');
+  }
+}
+
+function compressImage(file, maxW = 900, quality = 0.78){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let { width: w, height: h } = img;
+        if (w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function onSubmitSchedule(e){
+  e.preventDefault();
+  const title = $('#fTitle').value.trim();
+  const date  = $('#fDate').value;
+  const time  = $('#fTime').value;
+  const zoom  = $('#fZoom').value.trim();
+  const desc  = $('#fDesc').value.trim();
+
+  if (!title || !date || !time || !zoom){ toast('Lengkapi data wajib dulu.', 'err'); return; }
+
+  schedules.push({
+    id: uid(),
+    title, date, time, zoom, desc,
+    poster: pendingPoster || null,
+    regs: [],
+    createdAt: Date.now()
+  });
+  saveSchedules();
+
+  e.target.reset();
+  pendingPoster = null;
+  $('#uploaderContent').innerHTML = '📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small>';
+
+  renderAll();
+  toast('Jadwal berhasil ditambahkan! ✅');
+}
+
+/* ===================== MODAL & TOAST ===================== */
+function openModal(html){
+  const m = $('#modal');
+  m.querySelector('.modal-card').innerHTML = html;
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('#modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+let toastTimer;
+function toast(msg, type = 'ok'){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = type === 'err' ? 'show err' : 'show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 3000);
+}
+
+/* ===================== GO ===================== */
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
