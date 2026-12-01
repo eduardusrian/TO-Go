@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClassRoom Online — Belajar Tanpa Batas</title>
+<title>TO-Go — Training Online GO!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -72,6 +72,7 @@ body::before{
 .btn.danger:hover{background:rgba(251,113,133,.24)}
 .btn.block{width:100%}
 .btn.sm{padding:9px 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 /* ---------- LAYOUT ---------- */
 main{position:relative;z-index:1}
 .container{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -172,6 +173,8 @@ main{position:relative;z-index:1}
 .card-desc{font-size:13px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
 .meta div{display:flex;align-items:center;gap:7px}
+.meta .teacher{color:#a78bfa}
+.meta .price{color:var(--green);font-weight:800}
 .card-actions{display:flex;gap:9px;margin-top:auto;padding-top:6px}
 .card-actions .btn{flex:1}
 .reg-mark{font-size:11.5px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:5px}
@@ -192,15 +195,17 @@ main{position:relative;z-index:1}
 .panel h2{font-size:17px;margin-bottom:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
 .field{display:block;margin-bottom:14px}
 .field>span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.09em;text-transform:uppercase}
-input,textarea{
+input,textarea,select{
   width:100%;background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:12px;
   padding:12px 14px;color:var(--text);font:inherit;font-size:14px;outline:none;transition:.2s;
 }
 input::placeholder,textarea::placeholder{color:#5a6483}
-input:focus,textarea:focus{border-color:var(--primary);background:rgba(124,92,255,.09);box-shadow:0 0 0 3px rgba(124,92,255,.16)}
+input:focus,textarea:focus,select:focus{border-color:var(--primary);background:rgba(124,92,255,.09);box-shadow:0 0 0 3px rgba(124,92,255,.16)}
 textarea{resize:vertical;min-height:76px;line-height:1.5}
 input[type=date],input[type=time]{color-scheme:dark}
+select{color-scheme:dark;cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .uploader{
   border:1.5px dashed rgba(124,92,255,.4);border-radius:14px;padding:22px;text-align:center;
   cursor:pointer;transition:.2s;background:rgba(124,92,255,.05);font-size:13px;color:var(--muted);font-weight:600;
@@ -226,13 +231,18 @@ input[type=date],input[type=time]{color-scheme:dark}
   background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3);
   padding:3px 8px;border-radius:999px;margin-top:5px;
 }
-.ai-actions{display:flex;gap:6px;flex-shrink:0}
+.ai-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .icon-btn{
   width:34px;height:34px;border-radius:10px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);
   color:var(--text);cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.5)}
 .icon-btn.del:hover{background:rgba(251,113,133,.2);border-color:rgba(251,113,133,.5)}
+.countdown-pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+  background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.3);
+  padding:3px 8px;border-radius:999px;margin-top:5px;
+}
 /* ---------- MODAL ---------- */
 #modal{
   position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
@@ -289,7 +299,7 @@ footer b{color:var(--text)}
   .stat span{margin-top:0}
   .container{padding:0 16px}
   .grid{grid-template-columns:1fr}
-  .row2{grid-template-columns:1fr}
+  .row2,.row3{grid-template-columns:1fr}
   .navlink{padding:8px 10px;font-size:12.5px}
   .poster-cta{opacity:1;transform:none}
 }
@@ -306,14 +316,13 @@ footer b{color:var(--text)}
   <div class="brand">
     <div class="logo">◈</div>
     <div class="brand-txt">
-      <strong>ClassRoom</strong>
-      <span>Online</span>
+      <strong>TO-Go</strong>
+      <span>Training Online GO!</span>
     </div>
   </div>
   <div class="nav-right">
     <button class="navlink active" data-view="home">Beranda</button>
     <button class="navlink" data-view="admin" id="navAdmin" hidden>Kelola Kelas</button>
-    <button class="btn ghost sm" id="roleBtn">🔐 Login Admin</button>
   </div>
 </nav>
 
@@ -322,11 +331,10 @@ footer b{color:var(--text)}
   <div id="view-home">
     <header class="hero">
       <div class="badge">✨ Live Class via Zoom · Setiap Minggu</div>
-      <h1>Belajar Tanpa Batas,<br><span class="grad">Ruang Kelas</span> di Tanganmu</h1>
+      <h1>Belajar Tanpa Batas,<br><span class="grad">Training Online GO!</span></h1>
       <p class="lead">Cek jadwal materi, daftar kelas favoritmu, dan langsung ikut training live via Zoom — semuanya dari satu halaman.</p>
       <div class="hero-actions">
         <button class="btn primary" onclick="scrollToJadwal()">📅 Lihat Jadwal Kelas</button>
-        <button class="btn ghost" id="heroAdminBtn">🔐 Masuk sebagai Admin</button>
       </div>
       <div class="stats">
         <div class="stat"><b id="statKelas">0</b><span>Total Kelas</span></div>
@@ -362,11 +370,16 @@ footer b{color:var(--text)}
         <div class="admin-grid">
           <!-- FORM -->
           <div class="panel">
-            <h2>➕ Tambah Jadwal Baru</h2>
+            <h2 id="formTitle">➕ Tambah Jadwal Baru</h2>
             <form id="scheduleForm">
+              <input type="hidden" id="fEditId" value="">
               <label class="field">
                 <span>Materi / Judul Kelas</span>
                 <input type="text" id="fTitle" placeholder="cth: Fundamental UI/UX Design" required>
+              </label>
+              <label class="field">
+                <span>Nama Teacher</span>
+                <input type="text" id="fTeacher" placeholder="cth: Kak Andi" required>
               </label>
               <div class="row2">
                 <label class="field">
@@ -376,6 +389,16 @@ footer b{color:var(--text)}
                 <label class="field">
                   <span>Pukul (WIB)</span>
                   <input type="time" id="fTime" required>
+                </label>
+              </div>
+              <div class="row2">
+                <label class="field">
+                  <span>Durasi (jam)</span>
+                  <input type="number" id="fDuration" min="1" step="0.5" value="1" required>
+                </label>
+                <label class="field">
+                  <span>Biaya (Rp)</span>
+                  <input type="number" id="fPrice" min="0" step="1000" value="0" required>
                 </label>
               </div>
               <label class="field">
@@ -393,7 +416,8 @@ footer b{color:var(--text)}
                   <div id="uploaderContent">📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small></div>
                 </div>
               </label>
-              <button type="submit" class="btn primary block">💾 Simpan Jadwal</button>
+              <button type="submit" class="btn primary block" id="submitBtn">💾 Simpan Jadwal</button>
+              <button type="button" class="btn ghost block" id="cancelEditBtn" style="margin-top:8px;display:none" onclick="cancelEdit()">✖ Batal Edit</button>
             </form>
           </div>
 
@@ -409,7 +433,7 @@ footer b{color:var(--text)}
 </main>
 
 <footer>
-  Dibuat dengan <b>♥</b> · ClassRoom Online — Sistem Kelas Online Sederhana
+  Dibuat dengan <b>♥</b> · TO-Go — Training Online GO!
 </footer>
 
 <div id="modal"><div class="modal-card"></div></div>
@@ -417,13 +441,12 @@ footer b{color:var(--text)}
 
 <script>
 /* ===================== CONFIG ===================== */
-const LS_SCHED   = 'cr_schedules_v1';
-const LS_REGS    = 'cr_regs_v1';
-const LS_PROFILE = 'cr_profile_v1';
-const ADMIN_PASS = 'admin123';          // ← ganti sesuai selera
+const LS_SCHED   = 'togo_schedules_v1';
+const LS_REGS    = 'togo_regs_v1';
+const LS_PROFILE = 'togo_profile_v1';
+const ADMIN_PASS = 'admin123';
 
 /* ===================== SAFE STORAGE ===================== */
-/* localStorage bisa diblokir di iframe sandbox → fallback ke memori */
 const memStore = Object.create(null);
 const storage = {
   get(key){
@@ -439,15 +462,23 @@ const storage = {
 /* ===================== STATE ===================== */
 let isAdmin   = false;
 let schedules = [];
-let myRegs    = {};      // { classId: {name,email,phone} }
+let myRegs    = {};
 let profile   = {};
 let pendingPoster = null;
+let editingId = null;
+let adminTypingBuffer = '';
+let adminTypingTimer = null;
 
 /* ===================== HELPERS ===================== */
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+function formatRupiah(n){
+  const num = Number(n) || 0;
+  return 'Rp ' + num.toLocaleString('id-ID');
+}
 
 const GRADS = [
   'linear-gradient(135deg,#7c5cff,#22d3ee)',
@@ -478,6 +509,31 @@ function dtOf(s){ return new Date(s.date + 'T' + (s.time || '00:00')); }
 function isPast(s){ return dtOf(s) < new Date(); }
 function isToday(s){ return s.date === todayStr(); }
 
+/* Cek apakah sudah dalam 1 jam sebelum kelas dimulai */
+function isWithinOneHour(s){
+  const diff = dtOf(s) - new Date();
+  return diff <= 3600000 && diff > 0;
+}
+
+/* Cek apakah kelas sedang berlangsung (dalam durasi) */
+function isLive(s){
+  const start = dtOf(s);
+  const end = new Date(start.getTime() + (Number(s.duration) || 1) * 3600000);
+  const now = new Date();
+  return now >= start && now <= end;
+}
+
+/* Format countdown ke kelas */
+function fmtCountdown(ms){
+  if (ms <= 0) return 'LIVE 🔴';
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor(ms % 86400000 / 3600000);
+  const m = Math.floor(ms % 3600000 / 60000);
+  const s = Math.floor(ms % 60000 / 1000);
+  if (d > 0) return `${d}h ${h}j`;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
 function scrollToJadwal(){
   document.getElementById('jadwal').scrollIntoView({ behavior:'smooth', block:'start' });
 }
@@ -493,11 +549,14 @@ function demoData(){
   const add = n => { const d = new Date(base); d.setDate(d.getDate() + n);
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   return [
-    { id:'demo1', title:'Fundamental UI/UX Design', desc:'Belajar dasar design thinking, wireframe, dan bikin prototype pertama kamu pakai Figma.',
+    { id:'demo1', title:'Fundamental UI/UX Design', teacher:'Kak Andi', duration:2, price:0,
+      desc:'Belajar dasar design thinking, wireframe, dan bikin prototype pertama kamu pakai Figma.',
       date:add(1), time:'19:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() },
-    { id:'demo2', title:'Public Speaking for Beginner', desc:'Teknik mengatasi gugup, struktur presentasi yang menarik, dan cara mengatur intonasi suara.',
+    { id:'demo2', title:'Public Speaking for Beginner', teacher:'Kak Sinta', duration:1.5, price:50000,
+      desc:'Teknik mengatasi gugup, struktur presentasi yang menarik, dan cara mengatur intonasi suara.',
       date:add(3), time:'16:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() },
-    { id:'demo3', title:'Digital Marketing 101', desc:'Strategi konten, copywriting, dan cara membangun audiens dari nol di media sosial.',
+    { id:'demo3', title:'Digital Marketing 101', teacher:'Kak Budi', duration:2, price:75000,
+      desc:'Strategi konten, copywriting, dan cara membangun audiens dari nol di media sosial.',
       date:add(6), time:'20:00', zoom:'https://zoom.us/j/1234567890', poster:null, regs:[], createdAt:Date.now() }
   ];
 }
@@ -507,7 +566,12 @@ function init(){
   try { schedules = JSON.parse(storage.get(LS_SCHED)) || demoData(); }
   catch(e){ schedules = demoData(); }
   if (!Array.isArray(schedules) || !schedules.length) schedules = demoData();
-  schedules.forEach(s => { if (!Array.isArray(s.regs)) s.regs = []; });
+  schedules.forEach(s => {
+    if (!Array.isArray(s.regs)) s.regs = [];
+    if (s.teacher === undefined) s.teacher = '';
+    if (s.duration === undefined) s.duration = 1;
+    if (s.price === undefined) s.price = 0;
+  });
 
   try { myRegs  = JSON.parse(storage.get(LS_REGS))    || {}; } catch(e){ myRegs = {}; }
   try { profile = JSON.parse(storage.get(LS_PROFILE)) || {}; } catch(e){ profile = {}; }
@@ -517,18 +581,32 @@ function init(){
   renderAll();
   tickCountdown();
   setInterval(tickCountdown, 1000);
+  setInterval(renderAll, 30000); // refresh tiap 30 detik untuk update tombol zoom
 }
 
 /* ===================== EVENTS ===================== */
 function bindEvents(){
   $$('.navlink').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
-  $('#roleBtn').addEventListener('click', toggleAdmin);
-  $('#heroAdminBtn').addEventListener('click', toggleAdmin);
   $('#scheduleForm').addEventListener('submit', onSubmitSchedule);
   $('#uploader').addEventListener('click', () => $('#fPoster').click());
   $('#fPoster').addEventListener('change', onPosterChange);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); return; }
+    /* Secret admin: ketik "admin123" di halaman utama */
+    if (!isAdmin && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'){
+      if (e.key.length === 1){
+        adminTypingBuffer += e.key;
+        if (adminTypingBuffer.length > 20) adminTypingBuffer = adminTypingBuffer.slice(-20);
+        clearTimeout(adminTypingTimer);
+        adminTypingTimer = setTimeout(() => { adminTypingBuffer = ''; }, 1500);
+        if (adminTypingBuffer.includes('admin123')){
+          adminTypingBuffer = '';
+          activateAdmin();
+        }
+      }
+    }
+  });
 }
 
 /* ===================== VIEW ===================== */
@@ -539,47 +617,14 @@ function showView(v){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ===================== ADMIN AUTH ===================== */
-function toggleAdmin(){
-  if (isAdmin){
-    isAdmin = false;
-    $('#navAdmin').hidden = true;
-    $('#roleBtn').textContent = '🔐 Login Admin';
-    showView('home');
-    renderAll();
-    toast('Mode admin dimatikan');
-    return;
-  }
-  openModal(`
-    <h3>🔐 Login Admin</h3>
-    <p class="muted">Masuk untuk mengelola jadwal kelas & melihat peserta.</p>
-    <form id="adminLoginForm">
-      <label class="field">
-        <span>Password</span>
-        <input type="password" id="adminPass" placeholder="Masukkan password" autocomplete="current-password" required>
-      </label>
-      <button type="submit" class="btn primary block">Masuk</button>
-    </form>
-    <p class="hint">Password demo: <b>admin123</b></p>
-  `);
-  setTimeout(() => $('#adminPass')?.focus(), 120);
-
-  $('#adminLoginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if ($('#adminPass').value === ADMIN_PASS){
-      isAdmin = true;
-      $('#navAdmin').hidden = false;
-      $('#roleBtn').textContent = '🚪 Keluar Admin';
-      closeModal();
-      showView('admin');
-      renderAll();
-      toast('Selamat datang, Admin! 👋');
-    } else {
-      toast('Password salah, coba lagi.', 'err');
-      $('#adminPass').value = '';
-      $('#adminPass').focus();
-    }
-  });
+/* ===================== ADMIN AUTH (SECRET) ===================== */
+function activateAdmin(){
+  if (isAdmin) return;
+  isAdmin = true;
+  $('#navAdmin').hidden = false;
+  showView('admin');
+  renderAll();
+  toast('Selamat datang, Admin! 👋');
 }
 
 /* ===================== RENDER ===================== */
@@ -629,12 +674,11 @@ function renderSchedule(){
     let actions = '';
     if (isAdmin){
       actions = `
-        <button class="btn primary sm" onclick="joinZoom('${s.id}')">🚀 Buka Zoom</button>
-        <button class="btn danger sm" style="flex:0 0 auto" onclick="deleteSchedule('${s.id}')">🗑️</button>`;
+        <button class="btn primary sm" onclick="onPosterClick('${s.id}')">👁️ Lihat Detail</button>`;
     } else if (regged){
       actions = `<button class="btn accent sm" onclick="joinClass('${s.id}')">🎥 Ikut Training</button>`;
     } else if (pastCl){
-      actions = `<button class="btn ghost sm" disabled style="opacity:.6">Kelas Selesai</button>`;
+      actions = `<button class="btn ghost sm" disabled>Kelas Selesai</button>`;
     } else {
       actions = `<button class="btn primary sm" onclick="openRegModal('${s.id}')">✍️ Daftar Kelas</button>`;
     }
@@ -645,14 +689,16 @@ function renderSchedule(){
           ${poster}
           <div class="date-badge"><b>${fmtDateShort(s.date).split(' ')[0]}</b><span>${fmtDateShort(s.date).split(' ')[1]}</span></div>
           ${today ? '<div class="live-tag">Hari Ini</div>' : ''}
-          <div class="poster-cta">${isAdmin ? '🚀 Klik untuk buka Zoom' : '👁️ Lihat Detail Kelas'}</div>
+          <div class="poster-cta">👁️ Lihat Detail Kelas</div>
         </div>
         <div class="card-body">
           <h3>${esc(s.title)}</h3>
           ${s.desc ? `<p class="card-desc">${esc(s.desc)}</p>` : ''}
           <div class="meta">
+            <div class="teacher">🎓 ${esc(s.teacher || '-')}</div>
             <div>📅 ${fmtDate(s.date)}</div>
-            <div>⏰ ${esc(s.time)} WIB</div>
+            <div>⏰ ${esc(s.time)} WIB · ⏳ ${esc(String(s.duration))} jam</div>
+            <div class="price">💰 ${formatRupiah(s.price)}</div>
           </div>
           ${regged && !isAdmin ? '<div class="reg-mark">✓ Kamu sudah terdaftar</div>' : ''}
           <div class="card-actions">${actions}</div>
@@ -675,24 +721,40 @@ function renderAdminList(){
     const thumb = s.poster
       ? `<img src="${s.poster}" alt="">`
       : `<span style="background:${gradFor(s.id)};width:100%;height:100%;display:grid;place-items:center">${esc((s.title||'K').charAt(0).toUpperCase())}</span>`;
+
+    /* Tombol Zoom hanya muncul 1 jam sebelum kelas & saat live */
+    let zoomBtn = '';
+    const diff = dtOf(s) - new Date();
+    if (isLive(s)){
+      zoomBtn = `<button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>`;
+    } else if (isWithinOneHour(s)){
+      zoomBtn = `<button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>`;
+    } else if (diff > 3600000 && !isPast(s)){
+      zoomBtn = `<span class="countdown-pill" data-cd="${s.id}" title="Countdown ke kelas">⏳ ${fmtCountdown(diff)}</span>`;
+    } else {
+      zoomBtn = `<button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')" disabled style="opacity:.3">🚀</button>`;
+    }
+
     return `
       <div class="admin-item">
         <div class="ai-thumb">${thumb}</div>
         <div class="ai-info">
           <b>${esc(s.title)}</b>
-          <small>${fmtDateShort(s.date)} · ${esc(s.time)} WIB</small>
+          <small>${fmtDateShort(s.date)} · ${esc(s.time)} WIB · 🎓 ${esc(s.teacher || '-')}</small>
           <span class="pill">👥 ${s.regs.length} peserta</span>
         </div>
         <div class="ai-actions">
-          <button class="icon-btn" title="Lihat peserta" onclick="viewParticipants('${s.id}')">👥</button>
-          <button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>
+          <button class="icon-btn" title="Lihat Detail" onclick="openDetail('${s.id}')">👁️</button>
+          <button class="icon-btn" title="Edit" onclick="editSchedule('${s.id}')">✏️</button>
+          <button class="icon-btn" title="Lihat Peserta" onclick="viewParticipants('${s.id}')">👥</button>
+          ${zoomBtn}
           <button class="icon-btn del" title="Hapus" onclick="deleteSchedule('${s.id}')">🗑️</button>
         </div>
       </div>`;
   }).join('');
 }
 
-/* ===================== COUNTDOWN ===================== */
+/* ===================== COUNTDOWN (HALAMAN UTAMA) ===================== */
 function tickCountdown(){
   const el = $('#countdown');
   if (!el) return;
@@ -700,19 +762,24 @@ function tickCountdown(){
   if (!next){ el.textContent = '—'; return; }
 
   const diff = dtOf(next) - new Date();
-  if (diff <= 0){ el.textContent = 'LIVE 🔴'; return; }
+  el.textContent = fmtCountdown(diff);
 
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor(diff % 86400000 / 3600000);
-  const m = Math.floor(diff % 3600000 / 60000);
-  const s = Math.floor(diff % 60000 / 1000);
-  el.textContent = d > 0
-    ? `${d}h ${h}j`
-    : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  /* Update countdown pill di admin list */
+  $$('[data-cd]').forEach(pill => {
+    const s = schedules.find(x => x.id === pill.dataset.cd);
+    if (!s) return;
+    const d = dtOf(s) - new Date();
+    if (d <= 3600000 && d > 0){
+      pill.outerHTML = `<button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>`;
+    } else if (d > 0){
+      pill.textContent = '⏳ ' + fmtCountdown(d);
+    } else {
+      pill.outerHTML = `<button class="icon-btn" title="Buka Zoom" onclick="joinZoom('${s.id}')">🚀</button>`;
+    }
+  });
 }
 
 /* ===================== OPEN EXTERNAL (ZOOM) ===================== */
-/* Di iframe sandbox, window.open bisa diblokir → tampilkan modal salin link */
 function openExternal(url){
   if (!url){ toast('Link belum tersedia.', 'err'); return false; }
   let win = null;
@@ -733,12 +800,7 @@ function openExternal(url){
 function onPosterClick(id){
   const s = schedules.find(x => x.id === id);
   if (!s) return;
-  if (isAdmin){
-    // 🔥 fitur utama: klik poster langsung launching zoom
-    joinZoom(id);
-  } else {
-    openDetail(id);
-  }
+  openDetail(id);
 }
 
 function joinZoom(id){
@@ -766,7 +828,11 @@ function openDetail(id){
     : `<div class="detail-poster ph" style="background:${gradFor(s.id)}">🎓</div>`;
 
   let action = '';
-  if (regged){
+  if (isAdmin){
+    action = `
+      <button class="btn ghost block" style="margin-bottom:8px" onclick="closeModal();editSchedule('${s.id}')">✏️ Edit Jadwal</button>
+      <button class="btn primary block" onclick="closeModal();joinZoom('${s.id}')">🚀 Buka Zoom</button>`;
+  } else if (regged){
     action = `<button class="btn accent block" onclick="closeModal();joinClass('${s.id}')">🎥 Ikut Training Sekarang</button>`;
   } else if (past){
     action = `<button class="btn ghost block" disabled>Kelas sudah selesai</button>`;
@@ -778,8 +844,10 @@ function openDetail(id){
     ${poster}
     <h3>${esc(s.title)}</h3>
     <div class="detail-meta">
+      🎓 ${esc(s.teacher || '-')}<br>
       📅 ${fmtDate(s.date)}<br>
-      ⏰ ${esc(s.time)} WIB<br>
+      ⏰ ${esc(s.time)} WIB · ⏳ ${esc(String(s.duration))} jam<br>
+      💰 ${formatRupiah(s.price)}<br>
       👥 ${s.regs.length} peserta terdaftar
     </div>
     ${s.desc ? `<p class="muted">${esc(s.desc)}</p>` : ''}
@@ -794,7 +862,7 @@ function openRegModal(id){
 
   openModal(`
     <h3>✍️ Daftar Kelas</h3>
-    <p class="muted"><b style="color:#e9edf9">${esc(s.title)}</b><br>${fmtDate(s.date)} · ${esc(s.time)} WIB</p>
+    <p class="muted"><b style="color:#e9edf9">${esc(s.title)}</b><br>🎓 ${esc(s.teacher || '-')} · ${fmtDate(s.date)} · ${esc(s.time)} WIB · ${formatRupiah(s.price)}</p>
     <form id="regForm">
       <label class="field">
         <span>Nama Lengkap</span>
@@ -842,6 +910,7 @@ function viewParticipants(id){
     ? s.regs.map((r, i) => `
         <div class="reg-row">
           <div><b>${i + 1}. ${esc(r.name)}</b><small>${esc(r.email)} · ${esc(r.phone)}</small></div>
+          <small style="flex-shrink:0">${new Date(r.at).toLocaleDateString('id-ID')}</small>
         </div>`).join('')
     : `<p style="color:var(--muted);font-size:13.5px;text-align:center;padding:22px 0">Belum ada peserta terdaftar.</p>`;
 
@@ -851,6 +920,54 @@ function viewParticipants(id){
     ${rows}
     <button class="btn ghost block" style="margin-top:18px" onclick="closeModal()">Tutup</button>
   `);
+}
+
+function editSchedule(id){
+  const s = schedules.find(x => x.id === id);
+  if (!s) return;
+  editingId = id;
+
+  $('#fEditId').value = id;
+  $('#fTitle').value = s.title || '';
+  $('#fTeacher').value = s.teacher || '';
+  $('#fDate').value = s.date || '';
+  $('#fTime').value = s.time || '';
+  $('#fDuration').value = s.duration || 1;
+  $('#fPrice').value = s.price || 0;
+  $('#fZoom').value = s.zoom || '';
+  $('#fDesc').value = s.desc || '';
+
+  if (s.poster){
+    pendingPoster = s.poster;
+    $('#uploaderContent').innerHTML = `<img src="${s.poster}" alt="preview">`;
+  } else {
+    pendingPoster = null;
+    $('#uploaderContent').innerHTML = '📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small>';
+  }
+
+  $('#formTitle').textContent = '✏️ Edit Jadwal';
+  $('#submitBtn').textContent = '💾 Simpan Perubahan';
+  $('#cancelEditBtn').style.display = 'block';
+
+  showView('admin');
+  setTimeout(() => {
+    $('#scheduleForm').scrollIntoView({ behavior:'smooth', block:'start' });
+    $('#fTitle').focus();
+  }, 200);
+}
+
+function cancelEdit(){
+  editingId = null;
+  pendingPoster = null;
+  $('#fEditId').value = '';
+  $('#scheduleForm').reset();
+  $('#fDuration').value = 1;
+  $('#fPrice').value = 0;
+  $('#uploaderContent').innerHTML = '📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small>';
+  $('#formTitle').textContent = '➕ Tambah Jadwal Baru';
+  $('#submitBtn').textContent = '💾 Simpan Jadwal';
+  $('#cancelEditBtn').style.display = 'none';
+  toast('Edit dibatalkan.');
 }
 
 function deleteSchedule(id){
@@ -867,6 +984,7 @@ function deleteSchedule(id){
 }
 function confirmDelete(id){
   schedules = schedules.filter(x => x.id !== id);
+  if (editingId === id) cancelEdit();
   saveSchedules();
   closeModal();
   renderAll();
@@ -908,29 +1026,50 @@ function compressImage(file, maxW = 900, quality = 0.78){
 
 function onSubmitSchedule(e){
   e.preventDefault();
-  const title = $('#fTitle').value.trim();
-  const date  = $('#fDate').value;
-  const time  = $('#fTime').value;
-  const zoom  = $('#fZoom').value.trim();
-  const desc  = $('#fDesc').value.trim();
+  const title    = $('#fTitle').value.trim();
+  const teacher  = $('#fTeacher').value.trim();
+  const date     = $('#fDate').value;
+  const time     = $('#fTime').value;
+  const duration = parseFloat($('#fDuration').value) || 1;
+  const price    = parseInt($('#fPrice').value) || 0;
+  const zoom     = $('#fZoom').value.trim();
+  const desc     = $('#fDesc').value.trim();
 
-  if (!title || !date || !time || !zoom){ toast('Lengkapi data wajib dulu.', 'err'); return; }
+  if (!title || !teacher || !date || !time || !zoom){ toast('Lengkapi data wajib dulu.', 'err'); return; }
 
-  schedules.push({
-    id: uid(),
-    title, date, time, zoom, desc,
-    poster: pendingPoster || null,
-    regs: [],
-    createdAt: Date.now()
-  });
-  saveSchedules();
+  if (editingId){
+    const s = schedules.find(x => x.id === editingId);
+    if (s){
+      s.title = title;
+      s.teacher = teacher;
+      s.date = date;
+      s.time = time;
+      s.duration = duration;
+      s.price = price;
+      s.zoom = zoom;
+      s.desc = desc;
+      if (pendingPoster !== s.poster) s.poster = pendingPoster;
+    }
+    saveSchedules();
+    toast('Jadwal berhasil diperbarui! ✅');
+    cancelEdit();
+  } else {
+    schedules.push({
+      id: uid(),
+      title, teacher, date, time, duration, price, zoom, desc,
+      poster: pendingPoster || null,
+      regs: [],
+      createdAt: Date.now()
+    });
+    saveSchedules();
 
-  e.target.reset();
-  pendingPoster = null;
-  $('#uploaderContent').innerHTML = '📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small>';
+    e.target.reset();
+    pendingPoster = null;
+    $('#uploaderContent').innerHTML = '📤 Klik untuk upload poster<br><small style="opacity:.6">JPG / PNG — otomatis dikompres</small>';
+    toast('Jadwal berhasil ditambahkan! ✅');
+  }
 
   renderAll();
-  toast('Jadwal berhasil ditambahkan! ✅');
 }
 
 /* ===================== MODAL & TOAST ===================== */
